@@ -1,0 +1,324 @@
+/* Tasks Page */
+.tasks-tabs {
+    display: flex;
+    gap: 16px;
+    margin-bottom: 24px;
+    border-bottom: 1px solid var(--gray-light);
+}
+
+.tab-btn {
+    padding: 12px 24px;
+    background: none;
+    border: none;
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--secondary);
+    cursor: pointer;
+    transition: var(--transition);
+    border-bottom: 3px solid transparent;
+}
+
+.tab-btn.active {
+    color: var(--primary);
+    border-bottom-color: var(--primary);
+}
+
+.tab-content {
+    display: none;
+}
+
+.tab-content.active {
+    display: block;
+}
+
+.logbook-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 20px;
+}
+
+.logbook-card {
+    background-color: var(--white);
+    border-radius: var(--radius);
+    padding: 20px;
+    box-shadow: var(--shadow);
+    transition: var(--transition);
+    cursor: pointer;
+}
+
+.logbook-card:hover {
+    transform: translateY(-3px);
+    box-shadow: var(--shadow-lg);
+}
+
+.logbook-card.locked {
+    background-color: var(--gray-light);
+    opacity: 0.7;
+    cursor: not-allowed;
+}
+
+.logbook-card h4 {
+    font-size: 16px;
+    font-weight: 600;
+    margin-bottom: 8px;
+}
+
+.logbook-meta {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 16px;
+}
+
+.weekly-tasks-list {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.weekly-task-card {
+    background-color: var(--white);
+    border-radius: var(--radius);
+    padding: 20px;
+    box-shadow: var(--shadow);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.weekly-task-card.locked {
+    background-color: var(--gray-light);
+    opacity: 0.7;
+    cursor: not-allowed;
+}
+
+.task-actions {
+    display: flex;
+    gap: 12px;
+}
+
+/* Task Templates */
+.templates-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 20px;
+}
+
+.template-card {
+    background-color: var(--white);
+    border-radius: var(--radius);
+    padding: 24px;
+    box-shadow: var(--shadow);
+    text-align: center;
+    transition: var(--transition);
+    position: relative;
+}
+
+.template-card.vip {
+    opacity: 0.5;
+    filter: blur(2px);
+    pointer-events: none;
+}
+
+.template-card.vip::after {
+    content: "PRO FEATURE";
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background-color: var(--warning);
+    color: var(--white);
+    padding: 8px 16px;
+    border-radius: 20px;
+    font-weight: 600;
+    font-size: 14px;
+}
+
+.template-icon {
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    background-color: var(--primary-light);
+    color: var(--primary);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 16px;
+    font-size: 24px;
+}
+
+.template-card h4 {
+    font-size: 16px;
+    font-weight: 600;
+    margin-bottom: 8px;
+}
+
+.template-card p {
+    color: var(--secondary);
+    font-size: 14px;
+    margin-bottom: 16px;
+}
+
+.vip-upgrade-prompt {
+    text-align: center;
+    margin-top: 20px;
+    padding: 20px;
+    background-color: var(--primary-light);
+    border-radius: var(--radius);
+}
+
+/* Task Detail Page */
+.task-detail {
+    background-color: var(--white);
+    border-radius: var(--radius);
+    padding: 24px;
+    box-shadow: var(--shadow);
+}
+
+.task-detail-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 24px;
+}
+
+.task-detail-info h2 {
+    font-size: 24px;
+    margin-bottom: 8px;
+}
+
+.task-detail-meta {
+    display: flex;
+    gap: 16px;
+    color: var(--secondary);
+    margin-bottom: 16px;
+}
+
+.task-description {
+    margin-bottom: 24px;
+    line-height: 1.6;
+}
+
+.mentor-comment {
+    background-color: var(--primary-light);
+    border-radius: var(--radius);
+    padding: 16px;
+    margin-bottom: 24px;
+}
+
+.mentor-comment h3 {
+    font-size: 16px;
+    margin-bottom: 8px;
+    color: var(--primary);
+}
+
+.upload-section {
+    border: 2px dashed var(--gray-light);
+    border-radius: var(--radius);
+    padding: 24px;
+    text-align: center;
+    margin-bottom: 24px;
+    transition: var(--transition);
+}
+
+.upload-section:hover {
+    border-color: var(--primary);
+}
+
+.upload-section i {
+    font-size: 40px;
+    color: var(--gray);
+    margin-bottom: 16px;
+}
+
+.upload-section p {
+    color: var(--secondary);
+    margin-bottom: 16px;
+}
+
+.file-input {
+    display: none;
+}
+
+.uploaded-files {
+    margin-top: 24px;
+}
+
+.file-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px 16px;
+    background-color: var(--light);
+    border-radius: var(--radius-sm);
+    margin-bottom: 12px;
+}
+
+.file-info {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.file-icon {
+    color: var(--primary);
+    font-size: 20px;
+}
+
+/* File Viewer */
+.file-viewer {
+    background-color: var(--white);
+    border-radius: var(--radius);
+    padding: 24px;
+    box-shadow: var(--shadow);
+}
+
+.file-viewer-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 24px;
+}
+
+.file-preview {
+    border: 1px solid var(--gray-light);
+    border-radius: var(--radius);
+    padding: 20px;
+    min-height: 400px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 24px;
+}
+
+.file-preview img {
+    max-width: 100%;
+    max-height: 300px;
+    border-radius: var(--radius-sm);
+}
+
+.file-preview .pdf-placeholder {
+    font-size: 48px;
+    color: var(--primary);
+    margin-bottom: 16px;
+}
+
+.file-meta {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-top: 16px;
+}
+
+.file-meta-item {
+    display: flex;
+    justify-content: space-between;
+    padding: 8px 0;
+    border-bottom: 1px solid var(--gray-light);
+}
+
+.file-meta-label {
+    font-weight: 600;
+    color: var(--secondary);
+}
